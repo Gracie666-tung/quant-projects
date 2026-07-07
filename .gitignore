@@ -1,0 +1,5 @@
+.ipynb_checkpoints/
+__pycache__/
+edgar_cache/
+*.otf
+.DS_Store
