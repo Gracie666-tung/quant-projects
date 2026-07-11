@@ -12,7 +12,7 @@ warning models:
 | Beneish M-Score (1999) | Signs of earnings manipulation? | M > −1.78 |
 | Piotroski F-Score (2000) | Fundamental quality, strong or weak? | F ≤ 3 |
 
-<!-- TODO: after first real-data run, export the risk heatmap and embed it here -->
+![Latest fiscal-year risk heatmap](assets/headline.png)
 
 ## What's inside
 
@@ -20,7 +20,8 @@ warning models:
   retries, local JSON cache.
 - **XBRL extraction layer**: multi-tag fallback per concept (the same economic item
   lives under different us-gaap tags across firms and years), annual-period filtering,
-  restatement deduplication by filing date.
+  restatement deduplication by filing date, and accounting-identity fallbacks
+  (total liabilities derived as Assets − StockholdersEquity when unreported).
 - **Honest missing-data policy**: Beneish components that cannot be computed are
   imputed at their "no manipulation" neutral value and *counted* (`M_imputed`), so
   every score carries its own reliability marker.
@@ -30,11 +31,17 @@ warning models:
 - **Look-ahead-safe event study**: F-Score buckets vs forward 12-month total returns,
   entry at fiscal-year-end + 4 months (after the 10-K is public).
 
-## Headline result
+## Headline result (real data, run 2026-07-11)
 
-<!-- TODO: fill after first real-data run, e.g.:
-     "X of 30 names currently carry ≥1 red flag; low-F bucket underperformed
-      high-F by Y% p.a. (illustrative, see limitations)" -->
+- 30/30 Dow companies parsed, ~19 fiscal years each, straight from EDGAR XBRL.
+- Latest fiscal year: **2 Altman Z distress flags — VZ (1.24) and AMGN (1.69)** —
+  both debt-heavy capital-structure stories, illustrating Z's known severity on
+  capital-intensive sectors; 0 Beneish flags (financials excluded); JPM weakest
+  Piotroski F at 2/9.
+- The F-Score forward-return check comes out **inverted** in this universe
+  (F 7–9 bucket: 12.4% mean forward 12m return vs 16.1% for F 0–3, n = 475
+  firm-years) — consistent with Piotroski's own boundary condition that the
+  effect concentrates in small value stocks, not mega caps. Reported as-is.
 
 ## Known limitations (disclosed, not hidden)
 
